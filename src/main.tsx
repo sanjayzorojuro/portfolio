@@ -117,7 +117,6 @@ function About() {
       <h1 id="about-title">About me</h1>
       <div className="about-copy">
         <p>I’m Sanjay Rao, an MCA student at MIT Manipal. I build web apps and backend APIs, and I’m interested in how AI and automation can make everyday software more useful.</p>
-        <p>I like working through the whole problem, from what someone sees on screen to the application logic and data underneath it.</p>
         <a className="text-link" href={siteUrl('#projects')}>Explore projects <span aria-hidden="true">↘</span></a>
       </div>
     </section>
