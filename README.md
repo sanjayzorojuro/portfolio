@@ -1,6 +1,6 @@
 # Sanjay Rao’s portfolio
 
-A React and TypeScript portfolio with a homepage, an About page, and six project pages. Each project opens an animated cutaway that explains the interface or outcome, the implementation, and the data or code structure.
+A React and TypeScript portfolio with a homepage, an interactive skills section on About, an Achievements page, and six project pages. Each project opens an animated cutaway that explains the interface or outcome, the implementation, and the data or code structure.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Run `npm run build` to type-check the project and build the eight pages into `dist/`. Run `npm run preview` to inspect that build in a browser.
+Run `npm run build` to type-check the project and build the nine pages into `dist/`. Run `npm run preview` to inspect that build in a browser.
 
 ## Publish to GitHub Pages
 
@@ -26,6 +26,9 @@ The workflow publishes `dist/`, which contains the generated HTML and bundled as
 ## Edit the portfolio
 
 - `src/projects.ts` contains the six case studies and repository names.
+- `src/Profile.tsx` contains the skills and achievements.
+- `src/Gallery.tsx` describes project screenshots stored in `public/screenshots/`.
+- `src/Motion.tsx` and `src/motion.css` control scroll animation and reduced-motion behavior.
 - `src/contact.ts` contains the social and email links.
 - `src/main.tsx`, `src/illustration.ts`, and `src/styles.css` contain the shared layout, illustrations, and animations.
-- `about/index.html` and `projects/*/index.html` define the direct page URLs and page metadata.
+- `about/index.html`, `achievements/index.html` and `projects/*/index.html` define the direct page URLs and page metadata.
