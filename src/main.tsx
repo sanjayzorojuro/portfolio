@@ -12,6 +12,7 @@ import type { Project } from './types.ts';
 import './styles.css';
 import { About, Achievements } from './Profile.tsx';
 import { Gallery, projectCover } from './Gallery.tsx';
+import { XRay } from './XRay.tsx';
 import { Motion } from './Motion.tsx';
 
 const layerIndices = [0, 1, 2] as const;
@@ -235,7 +236,7 @@ function ProjectDetail({ project }: { project: Project }) {
       <a href={siteUrl('#projects')} className="back-link"><Arrow direction="left" /> Projects</a>
       <h1 id="project-title">{project.title}</h1>
       <p className="detail-description">{project.summary}</p>
-      <Gallery slug={project.slug} />
+      <XRay project={project} />
       <div className="detail-tabs" role="group" aria-label="Project view">
         <button type="button" aria-pressed={mode === 'overview'} aria-controls="detail-panel" onClick={() => setMode('overview')}>
           Overview
@@ -256,6 +257,7 @@ function ProjectDetail({ project }: { project: Project }) {
           </section>
         )}
       </div>
+      <Gallery slug={project.slug} />
       <div className="detail-meta">
         <p><strong>Built with</strong> {project.stack}</p>
         <p><a href={sourceUrl(project)} target="_blank" rel="noreferrer">
