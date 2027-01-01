@@ -20,7 +20,8 @@
   }
 
   @keyframes enter-page {
-    from { opacity: 0; translate: 0 6px; }
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
   }
 
   /* The baseline layout stays visible if the observer never starts. */
@@ -35,32 +36,6 @@
 
   @keyframes arrive {
     from { opacity: .16; translate: 0 22px; }
-  }
-
-  .hero-art :is(.hero-pane-browser, .hero-pane-logic, .hero-pane-data) {
-    transition: none;
-  }
-
-  .hero-connector path {
-    stroke-dasharray: 620;
-    animation: trace-connector 1.2s var(--ease-out) 430ms backwards;
-  }
-
-  @keyframes trace-connector {
-    from { stroke-dashoffset: 620; }
-  }
-
-  .hero-grid { transition: opacity 450ms ease; }
-  .hero-art:hover .hero-grid { opacity: .54; }
-
-  .hero-pane-browser > g > path,
-  .hero-pane-browser > g > rect {
-    transition: stroke 400ms ease;
-  }
-
-  .hero-art:hover .hero-pane-browser > g > rect,
-  .hero-art:hover .hero-pane-browser > g > path:nth-of-type(2) {
-    stroke: var(--cobalt);
   }
 
   /* Keep each label aligned to its sheet while the diagram opens on scroll. */
@@ -108,5 +83,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reading-progress { display: none; }
-  .hero-art:hover :is(.hero-pane-browser, .hero-pane-data, .hero-pane-logic) { transform: none; }
 }

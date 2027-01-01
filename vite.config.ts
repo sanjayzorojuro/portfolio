@@ -9,6 +9,7 @@ export default defineConfig({
       input: [
         'index.html',
         'about/index.html',
+        'projects/index.html', 'skills/index.html', 'contact/index.html', '404.html',
         'achievements/index.html',
         ...projects.map(({ route }) => `projects/${route}/index.html`),
       ],

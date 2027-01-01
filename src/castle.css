@@ -1,0 +1,21 @@
+.castle-map {
+  --ck:#132033; --cw:#fff9e9; --cs:#cfdbed; --cr:#8d9bb8;
+  --cb:#3869fd; --cd:#163899; --ct:#ff5838; --cl:#afc5fc;
+  width:100%; height:auto; display:block; font-family:var(--mono,monospace);
+}
+html[data-theme=dark] .castle-map {
+  --ck:#09101e; --cw:#dce7ff; --cs:#91a5c7; --cr:#526185;
+  --cb:#4962c4; --cd:#21346a; --ct:#ff9157; --cl:#ffcf71;
+}
+.castle-map a,.castle-sun { cursor:pointer; }
+.castle-map a:is(:hover,:focus-visible) { --cl:#ffcf71; --cb:#ff6945; --cd:#b1331c; }
+.castle-map a:is(:hover,:focus-visible) .castle-tab rect:nth-child(3) {fill:#ffbd81}
+.castle-map a:focus-visible {outline:none}
+.castle-moon {transform-origin:426px 129px; transform:scale(0)}
+.castle-sun[aria-pressed=true] .castle-moon {transform:scale(1)}
+@media (prefers-reduced-motion:no-preference){
+  .castle-moon {transition:transform .7s ease-in-out}
+  .castle-cloud {animation:castle-breeze 9s ease-in-out infinite alternate}
+  .castle-wing path {transition:fill .2s}
+  @keyframes castle-breeze {from{transform:translateX(-10px)}to{transform:translateX(17px)}}
+}

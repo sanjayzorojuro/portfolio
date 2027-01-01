@@ -9,36 +9,8 @@ const revealTargets = [
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
-// Draw the links between the moving sheets in the illustration’s own coordinate space.
-function connectHero(art: HTMLElement) {
-  const path = art.querySelector<SVGPathElement>('.hero-connector path');
-  const points = art.querySelectorAll<SVGCircleElement>('.hero-connector circle');
-  const origins = Array.from(points, (point) => [point.cx.baseVal.value, point.cy.baseVal.value] as const);
-  const panes = ['browser', 'logic', 'data'].map((name) =>
-    art.querySelector<SVGGElement>(`.hero-pane-${name}`),
-  );
-  if (!path || origins.length !== 3 || panes.some((pane) => !pane)) return;
-
-  function position(index: number, xOffset: number, yOffset: number) {
-    const [x, y] = origins[index]!;
-    const move = `translate(${xOffset} ${yOffset})`;
-    panes[index]!.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
-    points[index]!.setAttribute('transform', move);
-    return [x + xOffset, y + yOffset] as const;
-  }
-
-  return (progress: number) => {
-    const [x, y] = position(0, -68 * progress, -22 * progress);
-    const [middleX, middleY] = position(1, -22 * progress, 19 * progress);
-    const [bottomX, bottomY] = position(2, 17 * progress, 10 * progress);
-    const spine = 678;
-    path.setAttribute('d', `M${x} ${y}H${spine}V${bottomY}H${bottomX}M${spine} ${middleY}H${middleX}`);
-  };
-}
 
 function startMotion(meter: HTMLDivElement) {
-  const hero = document.querySelector<HTMLElement>('.hero-art');
-  const drawHero = hero && connectHero(hero);
   const scenes = document.querySelectorAll<HTMLElement>('[data-scroll-scene], .detail-panel');
   let pendingFrame = 0;
 
@@ -47,16 +19,12 @@ function startMotion(meter: HTMLDivElement) {
     const height = window.innerHeight;
     const maxScroll = document.documentElement.scrollHeight - height;
     const progress = maxScroll > 0 ? clamp(window.scrollY / maxScroll) : 0;
-    const heroBounds = hero?.getBoundingClientRect();
     const positions = Array.from(scenes, (scene) => {
       const bounds = scene.getBoundingClientRect();
       return clamp((height - bounds.top) / (height + bounds.height));
     });
 
     meter.style.transform = `scaleX(${progress})`;
-    if (drawHero && heroBounds && heroBounds.bottom > 0 && heroBounds.height > 0) {
-      drawHero(clamp(-heroBounds.top / heroBounds.height));
-    }
     scenes.forEach((scene, index) => {
       scene.style.setProperty('--scene-progress', positions[index]!.toFixed(4));
     });
@@ -84,9 +52,22 @@ function startMotion(meter: HTMLDivElement) {
   scenes.forEach((scene) => resizeObserver.observe(scene));
   window.addEventListener('scroll', requestPaint, { passive: true });
   window.addEventListener('resize', requestPaint);
+  function magnet(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    const button = (event.target as Element).closest<HTMLElement>('.btn');
+    if (!button) return;
+    const rect = button.getBoundingClientRect();
+    const dx = (event.clientX - rect.left - rect.width / 2) * .055;
+    const dy = (event.clientY - rect.top - rect.height / 2) * .1;
+    button.style.translate = event.type === 'pointerout' ? '' : `${dx}px ${dy}px`;
+  }
+  document.addEventListener('pointermove', magnet);
+  document.addEventListener('pointerout', magnet);
   paint();
 
   return () => {
+    document.removeEventListener('pointermove', magnet);
+    document.removeEventListener('pointerout', magnet);
     observer.disconnect();
     resizeObserver.disconnect();
     window.removeEventListener('scroll', requestPaint);
@@ -97,7 +78,6 @@ function startMotion(meter: HTMLDivElement) {
       target.style.removeProperty('--reveal-delay');
     });
     scenes.forEach((scene) => scene.style.removeProperty('--scene-progress'));
-    drawHero?.(0);
     meter.style.removeProperty('transform');
   };
 }

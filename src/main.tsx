@@ -4,13 +4,17 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
-import { heroIllustration, projectIllustration } from './illustration.ts';
+import { projectIllustration } from './illustration.ts';
 import { projects } from './projects.ts';
 import { contactLinks, githubProfile } from './contact.ts';
-import { page, projectUrl, siteUrl } from './routing.ts';
+import { page, siteUrl } from './routing.ts';
 import type { Project } from './types.ts';
+import '@fontsource-variable/space-grotesk/wght.css';
 import './styles.css';
-import { About, Achievements } from './Profile.tsx';
+import './layout.css';
+import Castle from './Castle';
+import { Skills, Projects, liveSites } from './Catalog';
+import { About, Achievements, Contact } from './Profile.tsx';
 import { Motion } from './Motion.tsx';
 
 const layerIndices = [0, 1, 2] as const;
@@ -27,83 +31,6 @@ function sourceUrl(project: Project) {
 
 function Illustration({ markup, className }: { markup: string; className?: string }) {
   return <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: markup }} />;
-}
-
-function Header({ section }: { section: 'projects' | 'about' | 'achievements' | '' }) {
-  return (
-    <header className="site-header">
-      <div className="shell header-inner">
-        <a className="brand" href={siteUrl()} aria-label="Sanjay Rao home">
-          <span className="brand-mark" aria-hidden="true">SR</span>
-          <span>Sanjay Rao</span>
-        </a>
-        <nav aria-label="Main navigation">
-          <a href={siteUrl('about/')} aria-current={section === 'about' ? 'page' : undefined}>About</a>
-          <a href={siteUrl('#projects')} aria-current={section === 'projects' ? 'location' : undefined}>Projects</a>
-          <a href={siteUrl('achievements/')} aria-current={section === 'achievements' ? 'page' : undefined}>Achievements</a>
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-const selected = projects.filter(project => project.route !== 'kittu-weather');
-
-function ProjectRow({ project }: { project: Project }) {
-  return (
-    <li data-reveal data-scroll-scene>
-      <a className="work-row" href={projectUrl(project)}>
-        <div>
-          <h3>{project.title}</h3>
-          <span className="work-stack">{project.stack}</span>
-        </div>
-        <p>{project.summary}</p>
-        <Arrow />
-      </a>
-    </li>
-  );
-}
-
-function Hero() {
-  return (
-    <section id="home" className="shell hero" aria-labelledby="intro-title" tabIndex={-1}>
-      <div className="hero-copy">
-        <h1 id="intro-title">Sanjay Rao</h1>
-        <p className="hero-role">MCA student <span aria-hidden="true">·</span> Software developer</p>
-        <p className="intro-note">I build applications and explore AI at MIT Manipal. My work ranges from a Java adventure game to a computer vision system for construction sites.</p>
-        <a className="text-link" href="#projects">Explore projects <Arrow direction="downRight" /></a>
-      </div>
-      <div className="hero-art">
-        <Illustration markup={heroIllustration()} />
-      </div>
-    </section>
-  );
-}
-
-function Home() {
-
-  const work = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (window.location.hash === '#projects') {
-      work.current?.scrollIntoView({ behavior: 'instant' });
-    }
-  }, []);
-
-  return (
-    <>
-      <Hero />
-      <section ref={work} className="shell work" id="projects" aria-labelledby="selected-title" tabIndex={-1}>
-        <div className="section-heading"><h2 id="selected-title">Selected work</h2></div>
-        <ol className="work-list">
-          {selected.map(project => <ProjectRow project={project} key={project.slug} />)}
-        </ol>
-        <a className="text-link more-work" href={githubProfile} target="_blank" rel="noreferrer">
-          View more projects on GitHub <Arrow direction="outward" />
-        </a>
-      </section>
-    </>
-  );
 }
 
 const sampleOffers = [
@@ -217,7 +144,7 @@ function ProjectDetail({ project }: { project: Project }) {
   }
   return (
     <article className="shell detail" id="project-detail" tabIndex={-1} aria-labelledby="project-title">
-      <a href={siteUrl('#projects')} className="back-link"><Arrow direction="left" /> Projects</a>
+      <a href={siteUrl('projects/')} className="back-link"><Arrow direction="left" /> Projects</a>
       <h1 id="project-title">{project.title}</h1>
       <p className="detail-description">{project.summary}</p>
       <div className="detail-tabs" role="group" aria-label="Project view">
@@ -267,39 +194,116 @@ function backToTop(event: MouseEvent<HTMLAnchorElement>) {
   window.scrollTo({ top: 0 });
 }
 
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="shell footer-inner">
-        <nav className="contact" aria-label="Find me online">
-          {contactLinks.map(({ label, href }) => href.startsWith('mailto:') ? (
-            <a key={label} href={href}>{label} <Arrow direction="outward" /></a>
-          ) : (
-            <a key={label} href={href} target="_blank" rel="noreferrer">
-              {label} <Arrow direction="outward" />
-            </a>
-          ))}
-        </nav>
-        <a href="#" className="back-top" onClick={backToTop}>Back to top <Arrow direction="up" /></a>
+const links = [
+  ['Home',''], ['About','about/'], ['Projects','projects/'], ['Skills','skills/'],
+  ['Achievements','achievements/'], ['Let’s Connect','contact/']
+] as const;
+const destinations = [...links, ...projects.filter(p=>p.route!=='kittu-weather').map(p=>[p.title,'projects/'+p.route+'/'] as const)];
+
+function Header() {
+  const [dark,setDark] = useState(document.documentElement.dataset.theme==='dark');
+  const [menu,setMenu] = useState(false);
+  const [query,setQuery] = useState('');
+  const dialog = useRef<HTMLDialogElement>(null);
+  const results = destinations.filter(([label])=>label.toLowerCase().includes(query.toLowerCase().trim()));
+  function openSearch() {
+    setQuery('');
+    dialog.current?.showModal();
+    dialog.current?.querySelector('input')?.focus();
+  }
+  useEffect(()=>{
+    function onKey(e:KeyboardEvent){
+      if(e.key==='Escape')setMenu(false);
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+        e.preventDefault();
+        if(!document.querySelector('dialog[open]'))openSearch();
+      }
+    }
+    document.addEventListener('keydown',onKey);
+    return ()=>document.removeEventListener('keydown',onKey);
+  },[]);
+  function changeTheme(){
+    const value=dark?'light':'dark';
+    document.documentElement.dataset.theme=value;
+    setDark(!dark);
+    try{localStorage.setItem('theme',value)}catch{}
+  }
+  const current=projects.some(p=>p.route===page)?'projects':page;
+  return <header className="mast"><div className="wrap bar">
+    <a className="brand" href={siteUrl()}><b>SR</b> Sanjay Rao</a>
+    <nav className={menu?'expanded':''} aria-label="Main">{links.map(([label,path])=>
+      <a key={label} aria-current={current===(path.slice(0,-1)||'home')?'page':undefined} href={siteUrl(path)}>{label}</a>)}</nav>
+    <div className="tools">
+      <button type="button" aria-label="Search pages and projects" onClick={openSearch}><svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 4 4"/></svg><span>Ctrl K</span></button>
+      <button type="button" aria-label={dark?'Switch to day mode':'Switch to night mode'} onClick={changeTheme}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">{dark?<><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></>:<path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/>}</svg>
+      </button>
+      <button className="toggle" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'×':'☰'}</button>
+    </div>
+    <dialog ref={dialog} className="finder" aria-label="Quick navigation" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+      <div><input placeholder="Search pages and projects" aria-label="Search" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&results[0])location.assign(siteUrl(results[0][1]))}}/>
+      <button onClick={()=>dialog.current?.close()}>Esc</button></div>
+      {results.map(([label,path])=><a key={label} href={siteUrl(path)}>{label}<span>↗</span></a>)}
+      {!results.length&&<p>No matches found.</p>}
+    </dialog>
+  </div></header>
+}
+
+function Home(){
+  const [length,setLength]=useState(10);
+  useEffect(()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    let n=0;
+    setLength(0);
+    const timer=setInterval(()=>{setLength(++n);if(n===10)clearInterval(timer)},92);
+    return ()=>clearInterval(timer);
+  },[]);
+  return <main className="wrap landing">
+    <section className="opening">
+      <div className="intro">
+        <div className="eyebrow status"><i/> Open to opportunities</div>
+        <h1 aria-label="Sanjay Rao">{'Sanjay Rao'.slice(0,length)}<span aria-hidden="true"/></h1>
+        <p>I'm an MCA student at MIT Manipal interested in software development and AI. Open to internships, full-stack roles and open-source collaborations.</p>
+        <div className="actions"><a className="btn primary" href={siteUrl('projects/')}>Explore projects ↗</a><a className="btn" href={siteUrl('contact/')}>Let’s connect →</a></div>
       </div>
-    </footer>
-  );
+      <Castle/>
+    </section>
+    <section className="brief" data-reveal data-scroll-scene>
+      <img src={siteUrl('sanjay.webp')} alt="Sanjay Rao" />
+      <div><h2>A little about me</h2><p>From writing a game in Java to training a model to spot missing safety gear, my favourite way to learn is to build something people can use.</p><a href={siteUrl('about/')}>More about me →</a></div>
+      <div className="figures"><div><b>3+</b>Years coding</div><div><b>6+</b>Projects built</div></div>
+    </section>
+    <section className="online" data-reveal><h2>Live projects</h2>
+      <div>{[['Chronicle','chronicle','Write a letter today and choose when it can be opened.'],['SiteSpark','sitespark','Check a construction site video for missing safety gear and possible falls.']].map(([title,key,copy])=>
+        <a key={key} href={liveSites[key!]} target="_blank" rel="noreferrer"><span className="eyebrow"><i/> Live</span><h3>{title} ↗</h3><p>{copy}</p></a>)}</div>
+    </section>
+  </main>
 }
 
-function App() {
-  const project = projects.find(({ route }) => route === page);
-  const section = project ? 'projects' : page === 'about' || page === 'achievements' ? page : '';
-  return (
-    <>
-      <a className="skip-link" href="#main" onClick={skipToMain}>Skip to content</a>
-      <Motion />
-      <Header section={section} />
-      <main id="main" tabIndex={-1}>
-        {project ? <ProjectDetail project={project} /> : page === 'about' ? <About /> : page === 'achievements' ? <Achievements /> : <Home />}
-      </main>
-      <Footer />
-    </>
-  );
+function Missing(){
+  return <main className="wrap lost"><svg width="270" height="185" viewBox="0 0 270 185" aria-hidden="true">
+    {Array.from({length:7},(_,i)=><g key={i} transform={`translate(${20+23*i} ${128-18*i})`} stroke="currentColor" strokeWidth="2">
+      <path d="M0 0 28 -12 89 10 61 22Z" fill="var(--surface)"/><path d="M0 0 61 22 89 10V22L61 34 0 12Z" fill="var(--accent)"/></g>)}</svg>
+    <h1>404 · These stairs lead nowhere.</h1><a className="btn primary" href={siteUrl()}>Return home →</a></main>
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+function Footer(){
+  return <footer className="end"><div className="wrap footer-inner">
+    <div><h2>Sanjay Rao</h2><p>Full-stack developer<br/>MCA · MIT Manipal</p></div>
+    <nav aria-label="All pages"><strong className="eyebrow">Pages</strong>{links.map(([label,path])=><a key={label} href={siteUrl(path)}>{label}</a>)}</nav>
+    <nav aria-label="Social links"><strong className="eyebrow">Connect</strong>{contactLinks.map(({label,href})=><a key={label} href={href}>{label} ↗</a>)}</nav>
+    <small>© {new Date().getFullYear()} Sanjay Rao<a href="#" onClick={backToTop}>Back to top ↑</a></small>
+  </div></footer>
+}
+
+function App(){
+  const project=projects.find(p=>p.route===page);
+  const pages:Record<string,React.ReactNode>={home:<Home/>,about:<About/>,skills:<Skills/>,contact:<Contact/>,achievements:<Achievements/>,projects:<Projects/>};
+  return <>
+    <a className="skip-link" href="#main" onClick={skipToMain}>Skip to content</a>
+    <Motion/><Header/>
+    <div id="main" tabIndex={-1}>{project?<main><ProjectDetail project={project}/></main>:pages[page]??<Missing/>}</div>
+    <Footer/>
+  </>;
+}
+createRoot(document.getElementById('root')!).render(<App/>);

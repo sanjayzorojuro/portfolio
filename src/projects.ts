@@ -7,12 +7,12 @@ export const projects: Project[] = [
     title: '2DMines',
     category: 'Apps',
     stack: 'Java · AWT · Swing',
-    summary: 'I led development of a Java adventure game where the items you collect change how you explore four connected maps.',
+    summary: 'I built a Java adventure game where the items you collect change how you explore four connected maps.',
     kind: 'game',
     layers: [
       {
         label: 'Exploration',
-        text: 'I built the core gameplay in Java with AWT and Swing for our undergraduate college exhibition. Players collect items, solve a cave puzzle and unlock abilities before facing the final boss.',
+        text: 'I built the core gameplay in Java with AWT and Swing for my undergraduate college exhibition. Players collect items, solve a cave puzzle and unlock abilities before facing the final boss.',
       },
       {
         label: 'Cave lighting',

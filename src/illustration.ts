@@ -3,57 +3,6 @@ const paper = 'var(--paper, #f3f1e9)';
 const blue = 'var(--blue, #224bff)';
 const highlight = `var(--sheet-highlight, ${blue})`;
 
-export function heroIllustration(): string {
-  const vertical = Array.from({ length: 11 }, (_, index) => {
-    const x = 10 + index * 67;
-    return `M${x} 0v590`;
-  }).join(' ');
-  const horizontal = Array.from({ length: 10 }, (_, index) => {
-    const y = 30 + index * 61;
-    return `M0 ${y}h700`;
-  }).join(' ');
-
-  return `<svg class="hero-illustration" viewBox="0 0 700 590" fill="none" aria-hidden="true" focusable="false">
-  <g class="hero-grid" stroke="${ink}" stroke-opacity=".10">
-    <path d="${vertical} ${horizontal}"/>
-  </g>
-  <g class="hero-pane-data">
-    <g transform="matrix(1 -.215 0 1 203 347)" stroke="${blue}" stroke-width="1.65">
-      <rect width="436" height="226" rx="12" fill="${paper}"/>
-      <rect width="436" height="226" rx="12" fill="${blue}" fill-opacity=".14"/>
-      <path d="M59 112h315v72H59zM59 135h315M59 159h315M134 112v72m109-72v72m61-72v72" opacity=".35"/>
-      <path d="M59 88h106" opacity=".45" stroke-width="4" stroke-linecap="round"/>
-    </g>
-  </g>
-  <g class="hero-pane-logic">
-    <g transform="matrix(1 -.215 0 1 165 270)" stroke="${blue}" stroke-width="1.65">
-      <rect width="452" height="228" rx="12" fill="${paper}"/>
-      <rect width="452" height="228" rx="12" fill="${blue}" fill-opacity=".12"/>
-      <path d="M104 0v228m0-142h348m-348 65h348" opacity=".20"/>
-      <path d="M32 103h42m-42 33h32m-32 32h52m62-54h88m-88 20h58m87-20h97m-98 20h52m-194 41h117" opacity=".23" stroke-width="7" stroke-linecap="round"/>
-    </g>
-  </g>
-  <g class="hero-pane-browser">
-    <g transform="matrix(1 -.215 0 1 116 124)" stroke="${ink}" stroke-width="2.8">
-      <rect width="456" height="281" rx="13" fill="${paper}"/>
-      <path d="M0 52h456M151 52v229"/>
-      <g fill="${ink}" stroke="none">
-        <circle cx="20" cy="25" r="7"/><circle cx="42" cy="25" r="7"/><circle cx="64" cy="25" r="7"/>
-        <rect x="19" y="118" width="110" height="25" rx="4" fill="${blue}"/>
-        <rect x="19" y="151" width="110" height="24" rx="4" opacity=".16"/>
-        <rect x="19" y="183" width="94" height="24" rx="4" opacity=".16"/>
-      </g>
-      <path d="m195 94-15 13 15 13m30-28-12 28m28-26 15 13-15 13" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M184 149h80m-80 33h40m-40 33h98m-98 34h61" stroke-width="7.5" stroke-linecap="round" opacity=".86"/>
-      <path d="M248 182h127m-61 33h72" stroke-width="7.5" stroke-linecap="round" opacity=".23"/>
-    </g>
-  </g>
-  <g class="hero-connector" stroke="${blue}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M572 150h106v289h-39m39-118h-61"/>
-    <g fill="${blue}" stroke="none"><circle cx="572" cy="150" r="6"/><circle cx="617" cy="321" r="6"/><circle cx="639" cy="439" r="6"/></g>
-  </g>
-</svg>`;
-}
 
 type Subject = 'database' | 'interface' | 'game' | 'ai' | 'vision' | 'chart' | 'weather' | 'files' | 'code';
 
