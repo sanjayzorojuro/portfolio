@@ -10,18 +10,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-
-  ::view-transition-old(root) { animation: leave-page 140ms ease-in both; }
-  ::view-transition-new(root) { animation: enter-page 305ms var(--ease-out) both; }
-
-  @keyframes leave-page {
-    to { opacity: 0; }
+  #main {
+    animation: enter-page 260ms var(--ease-out) backwards;
   }
 
   @keyframes enter-page {
-    from { clip-path: inset(0 0 100% 0); }
-    to { clip-path: inset(0); }
+    from { opacity: .55; transform: translateY(6px); }
   }
 
   /* The baseline layout stays visible if the observer never starts. */

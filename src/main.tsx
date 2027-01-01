@@ -111,6 +111,12 @@ function Cutaway({ project }: { project: Project }) {
 
 function ProjectDetail({ project }: { project: Project }) {
   const [mode, setMode] = useState<'overview' | 'cutaway'>('overview');
+  const featuresButton = useRef<HTMLButtonElement>(null);
+  function viewFeatures() {
+    setMode('cutaway');
+    featuresButton.current?.focus({ preventScroll: true });
+    featuresButton.current?.scrollIntoView({ block: 'start' });
+  }
   return (
     <article className="shell detail" id="project-detail" tabIndex={-1} aria-labelledby="project-title">
       <a href={siteUrl('projects/')} className="btn back-link"><Arrow direction="left" /> Projects</a>
@@ -119,7 +125,7 @@ function ProjectDetail({ project }: { project: Project }) {
         <button className="btn" type="button" aria-pressed={mode === 'overview'} aria-controls="detail-panel" onClick={() => setMode('overview')}>
           Overview
         </button>
-        <button className="btn" type="button" aria-pressed={mode === 'cutaway'} aria-controls="detail-panel" onClick={() => setMode('cutaway')}>
+        <button ref={featuresButton} className="btn" type="button" aria-pressed={mode === 'cutaway'} aria-controls="detail-panel" onClick={() => setMode('cutaway')}>
           Take it apart
         </button>
       </div>
@@ -127,6 +133,9 @@ function ProjectDetail({ project }: { project: Project }) {
         {mode === 'cutaway' ? <Cutaway project={project} /> : (
           <div className="overview">
             <p className="detail-description">{project.overview}</p>
+            <button type="button" className="btn primary overview-action" onClick={viewFeatures} aria-controls="detail-panel">
+              View features <Arrow direction="right" />
+            </button>
           </div>
         )}
       </div>
