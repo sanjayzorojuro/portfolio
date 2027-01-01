@@ -35,3 +35,13 @@
  @keyframes spin-clock{to{transform:rotate(360deg)}}
  @keyframes unseal{from{transform:translateY(76px)}}
 }
+.inspector .layer-number-label {
+  font: 600 12px var(--mono);
+  padding-right: 10px;
+  border-right: 1px solid currentColor;
+}
+.detail .overview .detail-description {
+  max-width: 67ch;
+  margin: 0;
+  line-height: 1.75;
+}

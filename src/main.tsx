@@ -5,7 +5,6 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
-import { projectIllustration } from './illustration.ts';
 import { projects } from './projects.ts';
 import { contactLinks, githubProfile } from './contact.ts';
 import { page, siteUrl } from './routing.ts';
@@ -28,10 +27,6 @@ function sourceUrl(project: Project) {
   if (!source) return repo;
   const path = source.split('/').map(encodeURIComponent).join('/');
   return `${repo}/blob/HEAD/${path}`;
-}
-
-function Illustration({ markup, className }: { markup: string; className?: string }) {
-  return <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
 const sampleOffers = [
@@ -95,11 +90,11 @@ function Cutaway({ project }: { project: Project }) {
   const [offer, setOffer] = useState<SampleOffer>(sampleOffers[0]);
   return (
     <section className="inspector" aria-label="Project walkthrough">
-      <div className="step-picker" role="group" aria-label="Inspect a feature">
+      <div className="step-picker" role="group" aria-label="Explore project layers">
         {layerIndices.map(index => (
           <button className="btn layer-select-demo" type="button" key={index}
             aria-controls="layer-detail" aria-pressed={active === index} onClick={()=>setActive(index)}>
-            {project.layers[index].label}
+            <span className="layer-number-label">Layer {index + 1}</span> {project.layers[index].label}
           </button>
         ))}
       </div>
@@ -116,39 +111,23 @@ function Cutaway({ project }: { project: Project }) {
 
 function ProjectDetail({ project }: { project: Project }) {
   const [mode, setMode] = useState<'overview' | 'cutaway'>('overview');
-  const cutawayButton = useRef<HTMLButtonElement>(null);
-
-  function openCutaway() {
-    setMode('cutaway');
-    cutawayButton.current?.focus();
-  }
   return (
     <article className="shell detail" id="project-detail" tabIndex={-1} aria-labelledby="project-title">
       <a href={siteUrl('projects/')} className="btn back-link"><Arrow direction="left" /> Projects</a>
       <h1 id="project-title">{project.title}</h1>
-      <p className="detail-description">{project.summary}</p>
       <div className="detail-tabs" role="group" aria-label="Project view">
         <button className="btn" type="button" aria-pressed={mode === 'overview'} aria-controls="detail-panel" onClick={() => setMode('overview')}>
           Overview
         </button>
-        <button className="btn" ref={cutawayButton} type="button" aria-pressed={mode === 'cutaway'} aria-controls="detail-panel" onClick={() => setMode('cutaway')}>
+        <button className="btn" type="button" aria-pressed={mode === 'cutaway'} aria-controls="detail-panel" onClick={() => setMode('cutaway')}>
           Take it apart
         </button>
       </div>
       <div className="detail-panel" id="detail-panel">
         {mode === 'cutaway' ? <Cutaway project={project} /> : (
-          <section className="overview">
-            {project.layers.map((layer,index) => (
-              <div className="story-row" data-reveal key={layer.label}>
-                <div className="layer-thumb" aria-hidden="true"><Illustration markup={projectIllustration(project.kind,index)} /></div>
-                <div><span className="eyebrow">0{index+1}</span><h2>{layer.label}</h2></div>
-                <p>{layer.text}</p>
-              </div>
-            ))}
-            <button className="btn primary overview-action" type="button" onClick={openCutaway}>
-              Explore the features <Arrow direction="outward" />
-            </button>
-          </section>
+          <div className="overview">
+            <p className="detail-description">{project.overview}</p>
+          </div>
         )}
       </div>
       <div className="detail-meta">

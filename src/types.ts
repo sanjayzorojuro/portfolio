@@ -11,6 +11,7 @@ export interface Project {
   title: string;
   category: Category;
   summary: string;
+  overview: string;
   stack: string;
   kind: string;
   layers: [Layer, Layer, Layer];

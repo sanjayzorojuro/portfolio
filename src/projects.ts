@@ -8,6 +8,7 @@ export const projects: Project[] = [
     category: 'Apps',
     stack: 'Java · AWT · Swing',
     summary: 'I built a Java adventure game where the items you collect change how you explore four connected maps.',
+    overview: 'I built 2DMines for my undergraduate college exhibition. Players explore four connected maps, fight enemies and solve puzzles on the way to a final boss. Finding a torch opens up the dark cave, giving players a reason to revisit paths they passed earlier.',
     kind: 'game',
     layers: [
       {
@@ -33,6 +34,7 @@ export const projects: Project[] = [
     category: 'Apps',
     stack: 'Python · YOLOv8 · MediaPipe · FastAPI · MongoDB',
     summary: 'Our four-person team built a video dashboard that flags missing helmets and safety vests and checks for possible falls.',
+    overview: 'SiteSpark helps construction teams review safety issues in live and recorded video. The dashboard marks missing protective gear and possible falls directly on the footage. Reviewers can check the incident history after a shift to see which events need a closer look.',
     kind: 'vision',
     layers: [
       {
@@ -57,6 +59,7 @@ export const projects: Project[] = [
     category: 'Apps',
     stack: 'HTML · CSS · JavaScript · JSON',
     summary: 'A browser app for writing letters to your future self or friends, sealing them and watching the countdown to opening day.',
+    overview: 'Chronicle lets you write a letter for a future date. Pick a birthday, a graduation or any day worth remembering, then seal the letter and watch the countdown. When the date arrives, you can open it or share it on the public Time Wall.',
     kind: 'web',
     layers: [
       {
@@ -81,6 +84,7 @@ export const projects: Project[] = [
     category: 'Apps',
     stack: 'Python · Streamlit · FastAPI · Gemini',
     summary: 'My hackathon team built a chatbot that responds differently to a growing revision backlog and pressure from family or peers.',
+    overview: 'StressBud is a chatbot my team built at a hackathon for students dealing with academic pressure. A student can talk through family expectations or describe a growing revision backlog and get help breaking it into manageable study tasks.',
     kind: 'chat',
     layers: [
       {
@@ -105,6 +109,7 @@ export const projects: Project[] = [
     category: 'Engineering',
     stack: 'Oracle SQL · PL/SQL',
     summary: 'An Oracle database that compares broadband plans by location and ranks available offers by download speed per rupee.',
+    overview: 'The ISP Management System helps people compare broadband plans available in their area. It brings local offers together and ranks them by how much download speed each rupee buys, making it easier to weigh a faster connection against its monthly cost.',
     kind: 'database',
     layers: [
       {
@@ -130,6 +135,7 @@ export const projects: Project[] = [
     category: 'Apps',
     stack: 'JavaScript · Express · Leaflet',
     summary: 'A weather dashboard with forecasts, an interactive map, and a dedicated alerts view.',
+    overview: 'Kittu Weather brings local forecasts, maps and severe weather alerts into one dashboard. Search for a city to plan the next few hours, compare the week ahead or explore conditions across nearby areas.',
     kind: 'weather',
     layers: [
       {
