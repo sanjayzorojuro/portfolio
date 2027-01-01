@@ -1,0 +1,21 @@
+.vista{--hill:#bdcff6;--glass:#ffdc97;--roof:#4873f4;width:100%;display:block;overflow:visible}
+[data-theme=dark] .vista{--hill:#324a71;--glass:#ffb653;--roof:#557be4}
+.page-title{display:grid;grid-template-columns:1fr min(45%,490px);align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-top:-16px;gap:12px}
+.vista-contact{margin:34px auto 0;max-width:470px}
+.vista-about{width:min(95%,430px);margin:22px auto -2px}
+@media(prefers-reduced-motion:no-preference){
+ .vista .rotor{animation:windmill 15s linear infinite}
+ .vista .haze,.vista .ripples{animation:lake 6s ease-in-out infinite alternate}
+ .vista .ripples{animation-duration:3s;animation-direction:alternate-reverse}
+ .vista .plane{animation:glide 4s ease-in-out infinite alternate}
+ .vista .trail{animation:post 2s linear infinite}
+ @keyframes windmill{to{transform:rotate(360deg)}}
+ @keyframes lake{from{translate:-11px 0}to{translate:11px 0}}
+ @keyframes glide{to{translate:12px -6px}}
+ @keyframes post{to{stroke-dashoffset:-40}}
+}
+@media(max-width:650px){
+ .page-title{margin-top:0;grid-template-columns:1fr;gap:15px}
+ .page-title .vista{width:min(94%,360px);justify-self:center}
+ .vista-contact{width:75%;margin-top:18px}
+}

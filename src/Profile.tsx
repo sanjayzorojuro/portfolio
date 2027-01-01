@@ -1,3 +1,4 @@
+import { Landscape, PageTitle } from './Scenes';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { contactLinks } from './contact.ts';
 import { siteUrl } from './routing.ts';
@@ -32,7 +33,7 @@ export function About() {
         <div>
           <h1>About me</h1>
           <p>I’m Sanjay Rao, an MCA student at MIT Manipal interested in building applications and exploring AI.</p>
-          <p>Projects include a Java adventure game, a computer vision system for construction sites and many more. The best part is turning an idea into something people can try, question and help improve.</p>
+          <p>What draws me to development is the chance to make someone’s day a little easier. For my next project, I’d love to start with a problem people face every day and build something they’ll keep using.</p>
           <p>Open to internships, software development roles and open-source collaborations.</p>
           <a className="btn primary" href={siteUrl('contact/')}>Let’s connect ↗</a>
         </div>
@@ -40,6 +41,7 @@ export function About() {
           <img src={siteUrl('sanjay.webp')} alt="Sanjay Rao in a light blue blazer" width="1152" height="2048" />
         </div>
       </section>
+      <Landscape scene="about"/>
       <div className="profile-facts" data-reveal>
         <dl aria-label="Coding experience and projects">
           <div><dt>Years of coding</dt><dd><Counter total={3}/></dd></div>
@@ -84,7 +86,7 @@ export function Achievements() {
   const [info, setInfo] = useState(false);
   return (
     <main className="wrap profile-page">
-      <h1>Achievements</h1>
+      <PageTitle scene="more" title="Achievements"/>
       <div className="milestones">
         {milestones.map(({ title, category, story, href, link }) => (
           <article key={title} data-reveal>
@@ -121,6 +123,7 @@ export function Achievements() {
 
 export function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [sender, setSender] = useState('');
   const busy = status === 'sending';
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -135,6 +138,9 @@ export function Contact() {
         method: 'POST', headers: { Accept: 'application/json' }, body, signal: controller.signal,
       });
       if (!response.ok) throw new Error('Delivery failed');
+      const result=await response.json();
+      if(result.ok === false || result.errors?.length) throw new Error('Submission rejected');
+      setSender(String(body.get('name')).trim().split(/\s+/)[0] ?? '');
       form.reset();
       setStatus('sent');
     } catch {
@@ -150,6 +156,7 @@ export function Contact() {
         <div>
           <h1>Let’s connect</h1>
           <p>Have a role in mind, a project idea or an open-source issue worth tackling together? Send a message here.</p>
+          <Landscape scene="contact"/>
         </div>
         <form action="https://formspree.io/f/mdezjvng" method="post" onSubmit={submit}
           onChange={() => { if (!busy) setStatus('idle'); }}>
@@ -162,10 +169,13 @@ export function Contact() {
           <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />
           <div className="profile-actions">
             <button type="submit" className="btn primary" disabled={busy}>{busy ? 'Sending…' : 'Send message ↗'}</button>
-            <span role="status">
-              {status === 'sent' && 'Message sent. Thanks for reaching out!'}
+            <div role="status" className={status}>
+              {status === 'sent' && <><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="11" width="37" height="28" rx="4" fill="var(--surface)"/><path d="M4 14L21 27L39 14"/>
+                <circle cx="35" cy="32" r="11" fill="var(--mint)"/><path d="M29 32L33 36L41 27" stroke="#12192b"/>
+              </svg><div><strong>Message sent{sender ? ', '+sender : ''}!</strong><br/>Thanks for reaching out. I’ll reply to the email address you provided.</div></>}
               {status === 'error' && 'Delivery could not be confirmed. Try again or use the email link below.'}
-            </span>
+            </div>
           </div>
         </form>
       </div>

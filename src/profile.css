@@ -131,3 +131,17 @@
   .profile-page h1 { font-size: min(9.6vw, 44px); }
   .profile-facts dl div { padding-inline: 12px; font-size: 14px; }
 }
+.vista-about + .profile-facts { margin-top:0; }
+.contact-layout .sent{
+  display:flex;align-items:center;gap:16px;padding:18px;flex-basis:100%;
+  border:var(--edge);border-radius:12px;background:color-mix(in srgb,var(--mint) 30%,var(--surface));
+  animation:appear-up .45s ease-out;overflow-wrap:anywhere
+}
+.sent svg{flex:none}
+.sent strong{font:700 20px/1.5 var(--display)}
+.sent path:last-child{stroke-dasharray:22;animation:checkmark .65s .22s ease-out backwards}
+@keyframes checkmark{from{stroke-dashoffset:22}}
+.milestones article {position:relative;overflow:hidden}
+.milestones article:before{content:'';position:absolute;inset:0 auto 0 0;width:7px;background:var(--orange)}
+.milestones article:nth-child(2):before{background:var(--lavender)}
+.milestones article:nth-child(3):before{background:var(--mint)}

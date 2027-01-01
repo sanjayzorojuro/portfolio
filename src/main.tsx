@@ -144,27 +144,28 @@ function ProjectDetail({ project }: { project: Project }) {
   }
   return (
     <article className="shell detail" id="project-detail" tabIndex={-1} aria-labelledby="project-title">
-      <a href={siteUrl('projects/')} className="back-link"><Arrow direction="left" /> Projects</a>
+      <a href={siteUrl('projects/')} className="btn back-link"><Arrow direction="left" /> Projects</a>
       <h1 id="project-title">{project.title}</h1>
       <p className="detail-description">{project.summary}</p>
       <div className="detail-tabs" role="group" aria-label="Project view">
-        <button type="button" aria-pressed={mode === 'overview'} aria-controls="detail-panel" onClick={() => setMode('overview')}>
+        <button className="btn" type="button" aria-pressed={mode === 'overview'} aria-controls="detail-panel" onClick={() => setMode('overview')}>
           Overview
         </button>
-        <button ref={cutawayButton} type="button" aria-pressed={mode === 'cutaway'} aria-controls="detail-panel" onClick={() => setMode('cutaway')}>
+        <button className="btn" ref={cutawayButton} type="button" aria-pressed={mode === 'cutaway'} aria-controls="detail-panel" onClick={() => setMode('cutaway')}>
           Take it apart
         </button>
       </div>
       <div className="detail-panel" id="detail-panel">
         {mode === 'cutaway' ? <Cutaway project={project} /> : (
           <section className="overview">
-            {project.layers.map(layer => (
+            {project.layers.map((layer,index) => (
               <div className="story-row" data-reveal key={layer.label}>
-                <h2>{layer.label}</h2>
+                <div className="layer-thumb" aria-hidden="true"><Illustration markup={projectIllustration(project.kind,index)} /></div>
+                <div><span className="eyebrow">0{index+1}</span><h2>{layer.label}</h2></div>
                 <p>{layer.text}</p>
               </div>
             ))}
-            <button className="outline-button overview-action" type="button" onClick={openCutaway}>
+            <button className="btn primary overview-action" type="button" onClick={openCutaway}>
               Explore the layers <Arrow direction="outward" />
             </button>
           </section>
@@ -172,10 +173,11 @@ function ProjectDetail({ project }: { project: Project }) {
       </div>
       <div className="detail-meta">
         <p><strong>Built with</strong> {project.stack}</p>
-        <p><a href={sourceUrl(project)} target="_blank" rel="noreferrer">
+        {liveSites[project.route] && <a className="btn primary" href={liveSites[project.route]} target="_blank" rel="noreferrer">Live site <Arrow/></a>}
+        <p><a className="btn" href={sourceUrl(project)} target="_blank" rel="noreferrer">
           {project.evidence === 'README' && (!project.sourcePath || /(?:^|\/)readme\./i.test(project.sourcePath)) ? 'Project README' : 'Browse source'} <Arrow direction="outward" />
         </a></p>
-        <p><a href={`${githubProfile}/${project.slug}`} target="_blank" rel="noreferrer">GitHub repository <Arrow direction="outward" /></a></p>
+        <p><a className="btn" href={`${githubProfile}/${project.slug}`} target="_blank" rel="noreferrer">GitHub repository <Arrow direction="outward" /></a></p>
       </div>
     </article>
   );
@@ -196,9 +198,9 @@ function backToTop(event: MouseEvent<HTMLAnchorElement>) {
 
 const links = [
   ['Home',''], ['About','about/'], ['Projects','projects/'], ['Skills','skills/'],
-  ['Achievements','achievements/'], ['Let’s Connect','contact/']
+  ['More','achievements/'], ['Let’s Connect','contact/']
 ] as const;
-const destinations = [...links, ...projects.filter(p=>p.route!=='kittu-weather').map(p=>[p.title,'projects/'+p.route+'/'] as const)];
+const destinations = [...links, ['Achievements','achievements/'] as const, ...projects.filter(p=>p.route!=='kittu-weather').map(p=>[p.title,'projects/'+p.route+'/'] as const)];
 
 function Header() {
   const [dark,setDark] = useState(document.documentElement.dataset.theme==='dark');
@@ -253,10 +255,16 @@ function Home(){
   const [length,setLength]=useState(10);
   useEffect(()=>{
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    let n=0;
-    setLength(0);
-    const timer=setInterval(()=>{setLength(++n);if(n===10)clearInterval(timer)},92);
-    return ()=>clearInterval(timer);
+    let timer=0;
+    function typeName(){
+      clearInterval(timer);
+      let n=0;
+      setLength(0);
+      timer=window.setInterval(()=>{setLength(++n);if(n===10)clearInterval(timer)},92);
+    }
+    typeName();
+    const cycle=setInterval(typeName,5000);
+    return ()=>{clearInterval(timer);clearInterval(cycle)};
   },[]);
   return <main className="wrap landing">
     <section className="opening">
