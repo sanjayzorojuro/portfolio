@@ -59,7 +59,7 @@ export const projects: Project[] = [
     category: 'Apps',
     stack: 'HTML · CSS · JavaScript · JSON',
     summary: 'A browser app for writing letters to your future self or friends, sealing them and watching the countdown to opening day.',
-    overview: 'Chronicle lets you write a letter for a future date. Pick a birthday, a graduation or any day worth remembering, then seal the letter and watch the countdown. When the date arrives, you can open it or share it on the public Time Wall.',
+    overview: 'We built Chronicle as a group project to let people write letters to their future selves or friends. Pick a birthday, a graduation or any day worth remembering, then seal the letter and watch the countdown. When the date arrives, you can open it or share it on the public Time Wall.',
     kind: 'web',
     layers: [
       {
