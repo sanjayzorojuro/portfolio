@@ -1,3 +1,4 @@
+import Breakdown from './Breakdown';
 import { Arrow } from './Arrow.tsx';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -46,7 +47,7 @@ function SampleQuote({ offer, setOffer }: { offer: SampleOffer; setOffer: (offer
     <div className="quote-demo">
       <div className="quote-options" role="group" aria-label="Choose an illustrative offer">
         {sampleOffers.map((option) => (
-          <button type="button" aria-pressed={option === offer} onClick={() => setOffer(option)} key={option.name}>
+          <button className="btn" type="button" aria-pressed={option === offer} onClick={() => setOffer(option)} key={option.name}>
             {option.name}
           </button>
         ))}
@@ -75,7 +76,7 @@ function LayerNote({ project, active, offer, setOffer }: {
       {project.kind === 'database' && active === 0 && <SampleQuote offer={offer} setOffer={setOffer} />}
       {project.kind === 'database' && active === 1 && (
         <div className="technical-snippet">
-          <p>Ranking this sample by download speed per rupee</p>
+          <p>Sample plans ranked by Mbps per rupee</p>
           <pre><code>{offer.name} · {Number.parseInt(offer.speed, 10)} Mbps ÷ {offer.price.split(' / ')[0]}</code></pre>
         </div>
       )}
@@ -92,45 +93,24 @@ function LayerNote({ project, active, offer, setOffer }: {
 function Cutaway({ project }: { project: Project }) {
   const [active, setActive] = useState<LayerIndex>(0);
   const [offer, setOffer] = useState<SampleOffer>(sampleOffers[0]);
-  const controls = useRef<HTMLDivElement>(null);
   return (
-    <>
-      <div className="cutaway is-opening" data-layer-active={active} aria-label="Project layers">
-        <div className="cutaway-art" aria-hidden="true">
-          {layerIndices.map((index) => (
-            <button
-              className="layer-plane"
-              key={index}
-              type="button"
-              tabIndex={-1}
-              aria-pressed={active === index}
-              aria-label={project.layers[index].label}
-              onClick={() => {
-                setActive(index);
-                controls.current?.querySelectorAll('button')[index]?.focus({ preventScroll: true });
-              }}
-            >
-              <Illustration markup={projectIllustration(project.kind, index)} />
-            </button>
-          ))}
-        </div>
-        <div className="layer-list" ref={controls} role="group" aria-label="Inspect a layer">
-          {layerIndices.map((index) => (
-            <button
-              className="layer-select"
-              type="button"
-              key={index}
-              aria-controls="layer-detail"
-              aria-pressed={active === index}
-              onClick={() => setActive(index)}
-            >
-              {project.layers[index].label}
-            </button>
-          ))}
-        </div>
+    <section className="inspector" aria-label="Project walkthrough">
+      <div className="step-picker" role="group" aria-label="Inspect a feature">
+        {layerIndices.map(index => (
+          <button className="btn layer-select-demo" type="button" key={index}
+            aria-controls="layer-detail" aria-pressed={active === index} onClick={()=>setActive(index)}>
+            {project.layers[index].label}
+          </button>
+        ))}
       </div>
-      <LayerNote project={project} active={active} offer={offer} setOffer={setOffer} />
-    </>
+      <div className="demo-grid">
+        <div>
+          <Breakdown kind={project.kind} step={active} offer={offer} plans={sampleOffers}/>
+          <small>Interactive example · {project.title}</small>
+        </div>
+        <LayerNote project={project} active={active} offer={offer} setOffer={setOffer} />
+      </div>
+    </section>
   );
 }
 
@@ -166,7 +146,7 @@ function ProjectDetail({ project }: { project: Project }) {
               </div>
             ))}
             <button className="btn primary overview-action" type="button" onClick={openCutaway}>
-              Explore the layers <Arrow direction="outward" />
+              Explore the features <Arrow direction="outward" />
             </button>
           </section>
         )}

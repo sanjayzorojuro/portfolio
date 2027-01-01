@@ -1,0 +1,37 @@
+.step-picker,.dialog-demo>div{display:flex;gap:14px;flex-wrap:wrap}
+.step-picker{border-top:1px solid var(--rule);padding:24px 0}
+.inspector .btn{font-size:14px;padding:10px 14px;box-shadow:2px 2px var(--ink)}
+.inspector .btn[aria-pressed=true]{background:var(--mint);color:#142038}
+.demo-grid{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:clamp(28px,4vw,62px);margin:10px 0 38px}
+.demo-grid>*{min-width:0}
+.demo-grid small{display:block;margin-top:14px;color:var(--muted);font:12px var(--mono)}
+.demo-grid .layer-note{display:block;margin:0;padding:0;border:0}
+.demo-grid .layer-note h2{font-size:clamp(25px,2.5vw,38px)}
+.demo-grid .layer-note p{font-size:clamp(16px,1.2vw,19px);line-height:1.7}
+.demo-grid :is(.quote-demo,.technical-snippet){margin-top:18px;background:var(--surface);padding:14px}
+.demo-grid .quote-result dd{font-size:15px}
+.demo-stage{background:var(--surface);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px var(--ink);overflow:hidden}
+.demo-stage svg{width:100%;height:auto;font:600 21px var(--mono)}
+.demo-stage label{display:flex;align-items:center;gap:10px;font:600 14px var(--display);padding:15px;background:var(--surface)}
+.demo-stage input{min-width:0;flex:1;accent-color:var(--accent)}
+.postcard input{background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:10px;font:14px var(--sans)}
+.demo-web{background:color-mix(in srgb,var(--lavender) 28%,var(--paper));padding-top:16px}
+.dialog-demo{display:grid;gap:16px;padding:clamp(16px,2.4vw,34px);background:color-mix(in srgb,var(--mint) 15%,var(--surface))}
+.dialog-demo p{max-width:85%;padding:13px 16px;border:1.5px solid;border-radius:16px 16px 16px 2px;background:var(--surface);line-height:1.5}
+.dialog-demo p:first-child{justify-self:end;background:#3157ec;color:white;border-color:var(--ink);border-radius:16px 16px 2px 16px}
+.dialog-demo b{justify-self:center;font:600 14px var(--mono)}
+.dialog-demo code{font:14px/1.6 var(--mono);overflow-wrap:anywhere}
+@media(max-width:850px){.demo-grid{grid-template-columns:100%}.inspector .btn{padding:9px 11px;font-size:13px}.step-picker{gap:10px}}
+@media(prefers-reduced-motion:no-preference){
+ .demo-stage .route{animation:march 1.5s linear infinite}
+ .demo-stage .flame{animation:glow .7s ease-in-out infinite alternate}
+ .demo-stage .scan{animation:sweep 3s ease-in-out infinite alternate}
+ .demo-stage .hand{transform-origin:280px 100px;animation:spin-clock 10s linear infinite}
+ .demo-stage .cloudlet{animation:lake 3s ease-in-out infinite alternate}
+ .demo-stage .letter{animation:unseal .6s var(--ease-out)}
+ @keyframes march{to{stroke-dashoffset:-30}}
+ @keyframes glow{to{opacity:.5}}
+ @keyframes sweep{to{transform:translateY(175px)}}
+ @keyframes spin-clock{to{transform:rotate(360deg)}}
+ @keyframes unseal{from{transform:translateY(76px)}}
+}

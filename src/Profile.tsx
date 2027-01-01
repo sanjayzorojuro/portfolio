@@ -33,7 +33,7 @@ export function About() {
         <div>
           <h1>About me</h1>
           <p>I’m Sanjay Rao, an MCA student at MIT Manipal interested in building applications and exploring AI.</p>
-          <p>What draws me to development is the chance to make someone’s day a little easier. For my next project, I’d love to start with a problem people face every day and build something they’ll keep using.</p>
+          <p>I’d love to work with a problem people face every day and build something they’ll keep using.</p>
           <p>Open to internships, software development roles and open-source collaborations.</p>
           <a className="btn primary" href={siteUrl('contact/')}>Let’s connect ↗</a>
         </div>
