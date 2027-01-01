@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import './motion.css';
 
 const revealTargets = [
-  '[data-reveal]', '.section-heading', '.project-card', '.project-grid-card',
+  '[data-reveal]', '.section-heading',
   '.more-work', '.detail-description', '.detail-tabs', '.layer-note',
   '.detail-meta', '.footer-inner',
 ].join(', ');

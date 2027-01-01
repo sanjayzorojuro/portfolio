@@ -128,12 +128,3 @@ export function projectIllustration(kind: string, index: number): string {
   </g>
 </svg>`;
 }
-
-export function projectThumbnail(kind: string): string {
-  return `<svg class="project-thumbnail" viewBox="0 0 240 130" fill="none" aria-hidden="true" focusable="false">
-  <rect x="7" y="8" width="226" height="114" rx="9" fill="${paper}" stroke="${ink}" stroke-width="1.65"/>
-  <path d="M7 28h226" stroke="${ink}" stroke-width="1.5"/>
-  <g fill="${ink}"><circle cx="20" cy="18" r="2.4"/><circle cx="29" cy="18" r="2.4"/><circle cx="38" cy="18" r="2.4"/></g>
-  <g transform="translate(18 47) scale(.53 .94)" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${glyph(subjectFor(kind))}</g>
-</svg>`;
-}

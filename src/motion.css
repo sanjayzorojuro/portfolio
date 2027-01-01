@@ -97,7 +97,6 @@
   }
 
   :is(.contact a, .outline-button):is(:hover, :focus-visible) > span[aria-hidden],
-  .project-grid-card a:is(:hover, :focus-visible) .card-action > span,
   .more-work:is(:hover, :focus-visible) > span {
     transform: translate(3px, -3px);
   }
@@ -105,8 +104,6 @@
   :is(.text-link:not(.more-work)):is(:hover, :focus-visible) > span { transform: translate(3px, 3px); }
   .back-link:is(:hover, :focus-visible) > span { transform: translateX(-4px); }
   .back-top:is(:hover, :focus-visible) > span { transform: translateY(-4px); }
-  .project-grid-card h3 { transition: color 250ms ease; }
-  .project-grid-card a:is(:hover, :focus-visible) h3 { color: var(--cobalt-text); }
 }
 
 @media (prefers-reduced-motion: reduce) {
