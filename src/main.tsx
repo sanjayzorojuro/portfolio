@@ -258,7 +258,7 @@ function Home(){
     </section>
     <section className="brief" data-reveal data-scroll-scene>
       <img src={siteUrl('sanjay.webp')} alt="Sanjay Rao" />
-      <div><h2>A little about me</h2><p>From writing a game in Java to training a model to spot missing safety gear, my favourite way to learn is to build something people can use.</p><a href={siteUrl('about/')}>More about me →</a></div>
+      <div><h2>A little about me</h2><p>I’m an MCA student at MIT Manipal who enjoys building apps and exploring AI.</p><a href={siteUrl('about/')}>More about me →</a></div>
       <div className="figures"><div><b>3+</b>Years coding</div><div><b>6+</b>Projects built</div></div>
     </section>
     <section className="online" data-reveal><h2>Live projects</h2>
